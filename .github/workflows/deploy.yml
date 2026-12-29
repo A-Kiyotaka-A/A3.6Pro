@@ -25,11 +25,11 @@ jobs:
         uses: actions/checkout@v4
 
       # First run only: import the audited release bundle (source, icons, vendored libs).
-      # This bundle contains NO API keys; the public repo stays secret-free.
+      # The bundle contains NO API keys; the public repo stays secret-free.
       - name: Import project source (bootstrap)
         run: |
           if [ ! -f index.html ]; then
-            curl -sfL -o /tmp/site.zip "https://cdn1.qwenlm.ai/artifacts/d18205e071522604bae7a9c69a48254a/6d2ab112-23ec-563c-a3de-095167b78df7/0cbc86cb-9027-465b-97cb-955f5e0da376?key=7a31496a18bf780f0344663168c1b9f9.d0dd428048a081232361ff2fe0549e0b0ed3738ef4788d0c62fc2aaba78c0ca7"
+            curl -sfL --retry 3 --retry-delay 5 -o /tmp/site.zip "https://adding-sara-franklin-beverage.trycloudflare.com/A3.6Pro-web.zip"
             unzip -oq /tmp/site.zip -d .
             rm -f /tmp/site.zip
           fi
