@@ -5,6 +5,7 @@
   --bg: #0a0c10;
   --panel: #12151c;
   --panel-2: #1a1f29;
+  --panel-solid: #12151c;
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
   --text: #eef2f7;
@@ -24,6 +25,7 @@ html[data-theme="light"] {
   --bg: #f4f6f9;
   --panel: #ffffff;
   --panel-2: #eef1f6;
+  --panel-solid: #ffffff;
   --border: rgba(15, 23, 42, 0.10);
   --border-strong: rgba(15, 23, 42, 0.2);
   --text: #101521;
@@ -127,8 +129,9 @@ a { color: inherit; }
 .model-badge { font-size: 0.6rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; background: var(--accent); color: var(--accent-ink); padding: 2px 8px; border-radius: 99px; }
 .model-menu {
   position: absolute; top: calc(100% + 8px); inset-inline-start: 0; min-width: 300px; max-height: 400px; overflow-y: auto;
-  background: var(--panel); border: 1px solid var(--border-strong); border-radius: calc(var(--radius) + 4px);
-  box-shadow: var(--shadow); z-index: 60; padding: 6px;
+  background: var(--panel-solid, #12151c); border: 1px solid var(--border-strong); border-radius: calc(var(--radius) + 4px);
+  box-shadow: var(--shadow); z-index: 200; padding: 6px;
+  backdrop-filter: none;
 }
 .mm-group { padding: 9px 12px 5px; font-size: 0.64rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); }
 .mm-item { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 12px; border-radius: calc(var(--radius) - 4px); font-size: 0.84rem; transition: 0.12s; text-align: start; }
@@ -217,7 +220,14 @@ html[data-theme="light"] .msg-content tr:nth-child(even) td { background: rgba(1
 .typing .dot:nth-child(2) { animation-delay: 0.18s; }
 .typing .dot:nth-child(3) { animation-delay: 0.36s; }
 @keyframes pulse { 0%, 100% { opacity: 0.25; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.1); } }
-.typing-label { margin-inline-start: 8px; font-size: 0.78rem; color: var(--text-dim); }
+.typing-label {
+  margin-inline-start: 8px; font-size: 0.78rem; color: var(--accent);
+  animation: a36-blink 1.4s ease-in-out infinite;
+}
+@keyframes a36-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
 
 /* ---------- welcome ---------- */
 #welcome { text-align: center; padding: 7vh 22px 20px; animation: msgIn 0.5s ease both; }
