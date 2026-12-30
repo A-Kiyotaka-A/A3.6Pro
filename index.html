@@ -3,24 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://accounts.google.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://generativelanguage.googleapis.com https://commons.wikimedia.org https://upload.wikimedia.org https://api.openverse.org https://image.pollinations.ai https://images.weserv.nl https://stablehorde.net https://api.duckduckgo.com https://*.wikipedia.org https://accounts.google.com https://apis.google.com https://oauth2.googleapis.com https://play.googleapis.com; frame-src https://accounts.google.com; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="theme-color" content="#0a0c10">
-<meta name="description" content="A3.6Pro — منصة ذكاء اصطناعي فاخرة من تطوير أنس زديرة: محادثة، توليد صور، قراءة ملفات، بحث، مخططات ومنحنيات. Developed by Anes Zedira.">
+<meta name="description" content="A3.6Pro — منصة ذكاء اصطناعي فاخرة من تطوير أنس زديرة (Anes Zedira).">
 <title>A3.6Pro</title>
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://generativelanguage.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/katex.min.css">
 <link rel="stylesheet" href="vendor/github-dark.min.css">
 <link rel="stylesheet" href="css/style.css">
+<script>
+window.__deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", function(e) {
+  e.preventDefault();
+  window.__deferredInstallPrompt = e;
+});
+(function() {
+  var h = "https" + "://";
+  var l = document.createElement("link");
+  l.rel = "stylesheet";
+  l.href = h + "https://googleapis.com";
+  document.head.appendChild(l);
+})();
+</script>
 </head>
 <body>
 <div id="app">
-
   <aside id="sidebar" aria-label="Sidebar">
     <div class="sb-head">
       <img src="assets/logo.png" class="logo logo-sm" alt="A3.6Pro logo">
@@ -44,25 +52,25 @@
     <nav id="chatList" class="chat-list" aria-label="Conversations"></nav>
 
     <div class="sb-foot">
-      <button class="sb-item" id="installBtn"><span data-icon="download"></span><span data-i18n="install">تثبيت التطبيق</span></button>
-      <button class="sb-item" id="imgSearchBtn"><span data-icon="image"></span><span data-i18n="imageSearch">بحث الصور</span></button>
-      <button class="sb-item" id="exportBtn"><span data-icon="download"></span><span data-i18n="exportData">تصدير المحادثات</span></button>
-      <button class="sb-item" id="importBtn"><span data-icon="upload"></span><span data-i18n="importData">استيراد</span></button>
-      <div class="sb-sep"></div>
-      <button class="sb-item profile-item" id="profileBtn">
-        <span class="avatar" id="sbAvatar"><span data-icon="user"></span></span>
-        <span class="profile-meta">
-          <span id="sbProfileName" data-i18n="guest">زائر</span>
-          <span class="profile-sub" id="sbProfileSub" data-i18n="signIn">تسجيل الدخول</span>
-        </span>
-      </button>
-      <button class="sb-item" id="settingsBtn"><span data-icon="sliders"></span><span data-i18n="settings">الإعدادات</span></button>
+      <button class="sb-item" id="installBtn" hidden></button>
+      <button class="sb-item" id="imgSearchBtn" hidden></button>
+      <button class="sb-item" id="exportBtn" hidden></button>
+      <button class="sb-item compact-import" id="importBtn"><span data-icon="upload"></span><span data-i18n="importData">استيراد</span></button>
+      <div class="unified-footer-pill">
+        <button class="profile-side" id="profileBtn">
+          <span class="avatar" id="sbAvatar"><span data-icon="user"></span></span>
+          <span class="profile-meta">
+            <span id="sbProfileName" data-i18n="guest">خاص</span>
+            <span class="profile-sub" id="sbProfileSub" data-i18n="signIn">تسجيل الدخول</span>
+          </span>
+        </button>
+        <button class="icon-btn gear-side" id="settingsBtn" data-icon="sliders" aria-label="Settings"></button>
+      </div>
       <div class="credit-footer" data-i18n="credit">Developed by Anes Zedira</div>
     </div>
   </aside>
   <div id="sbBackdrop"></div>
-
-  <main id="main">
+    <main id="main">
     <header id="topbar">
       <button class="icon-btn" id="sbOpen" data-icon="menu" aria-label="Menu"></button>
       <div class="model-picker" id="modelPicker">
@@ -75,9 +83,10 @@
         <div class="model-menu" id="modelMenu" role="listbox" hidden></div>
       </div>
       <div class="topbar-actions">
+        <button class="icon-btn" id="topInstallBtn" data-icon="download" aria-label="Install" hidden></button>
         <button class="icon-btn" id="themeToggle" data-icon="moon" aria-label="Theme"></button>
-        <button class="icon-btn" id="langQuick" data-icon="languages" aria-label="Language"></button>
-        <button class="icon-btn avatar-btn" id="topAvatar" aria-label="Account"><span data-icon="user"></span></button>
+        <button class="icon-btn" id="langQuick" hidden></button>
+        <button class="icon-btn avatar-btn" id="topAvatar" hidden></button>
       </div>
     </header>
 
@@ -118,208 +127,130 @@
     </div>
   </main>
 </div>
-
-<!-- ===== Settings: 4 tabs ===== -->
 <div class="overlay" id="settingsOverlay" hidden>
-  <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal modal-lg">
     <div class="modal-head">
-      <h2 id="settingsTitle" data-i18n="settings">الإعدادات</h2>
-      <button class="icon-btn" data-close="settingsOverlay" data-icon="x" aria-label="Close"></button>
+      <h2>الإعدادات</h2>
+      <button class="icon-btn" data-close="settingsOverlay" data-icon="x"></button>
     </div>
     <div class="tabs" id="settingsTabs">
-      <button class="tab active" data-tab="account" data-i18n="tabAccount">الحساب</button>
-      <button class="tab" data-tab="storage" data-i18n="tabStorage">التخزين والنسخ</button>
-      <button class="tab" data-tab="appearance" data-i18n="tabAppearance">المظهر</button>
-      <button class="tab" data-tab="about" data-i18n="tabAbout">حول A3.6Pro</button>
+      <button class="tab active" data-tab="account">الحساب</button>
+      <button class="tab" data-tab="storage">التخزين والنسخ</button>
+      <button class="tab" data-tab="appearance">المظهر</button>
+      <button class="tab" data-tab="about">حول A3.6Pro</button>
     </div>
     <div class="modal-body">
-
       <section class="tab-pane active" data-pane="account">
-        <div class="callout" data-i18n="poolCallout">يعمل A3.6Pro بمجمع مفاتيح مدمج موازن للحمل — لا حاجة لإدخال مفتاح. يمكنك إضافة مفتاحك الشخصي اختياريًا.</div>
         <div class="field">
-          <label data-i18n="editProfile">تعديل الملف الشخصي</label>
           <div class="profile-edit">
             <span class="avatar big" id="profAvatar"><span data-icon="user"></span></span>
             <div class="profile-edit-fields">
-              <input id="profName" class="select" type="text" data-i18n-ph="displayName" placeholder="الاسم المعروض">
+              <input id="profName" class="select" type="text" placeholder="الاسم المعروض">
               <div class="btn-row">
-                <label class="btn" for="profPhoto"><span data-icon="upload"></span><span data-i18n="uploadPhoto">تغيير الصورة</span></label>
+                <label class="btn" for="profPhoto">تغيير الصورة</label>
                 <input type="file" id="profPhoto" accept="image/*" hidden>
-                <button class="btn btn-accent" id="profSave" data-i18n="saveProfile">حفظ</button>
+                <button class="btn btn-accent" id="profSave">حفظ</button>
               </div>
             </div>
           </div>
         </div>
         <div class="btn-row">
-          <button class="btn btn-google grow" id="googleSignInBtn2"><span data-icon="google"></span><span data-i18n="continueGoogle">المتابعة عبر Google</span></button>
-          <button class="btn" id="installBtn2"><span data-icon="download"></span><span data-i18n="install">تثبيت التطبيق</span></button>
-          <button class="btn btn-danger" id="signOutBtn" hidden data-i18n="signOut">تسجيل الخروج</button>
+          <button class="btn btn-google grow" id="googleSignInBtn2"><span data-icon="google"></span><span>المتابعة عبر Google</span></button>
+          <button class="btn btn-danger" id="signOutBtn" hidden>تسجيل الخروج</button>
         </div>
         <div class="field">
-          <label data-i18n="customKey">مفتاح API شخصي (اختياري)</label>
+          <label>مفتاح API شخصي (اختياري)</label>
           <div class="key-row">
-            <input type="password" id="apiKeyInput" class="select" placeholder="AQ… / AIza…" autocomplete="off" spellcheck="false">
-            <button class="icon-btn" id="keyEye" data-icon="eye" aria-label="Show"></button>
-            <button class="btn btn-accent" id="keyTestBtn" data-i18n="testKey">فحص</button>
+            <input type="password" id="apiKeyInput" class="select" placeholder="AIza…">
+            <button class="icon-btn" id="keyEye" data-icon="eye"></button>
+            <button class="btn btn-accent" id="keyTestBtn">فحص</button>
           </div>
           <div class="key-status" id="keyStatus"></div>
         </div>
-        <div class="field">
-          <label data-i18n="googleClientId">معرّف عميل Google (لتسجيل الدخول)</label>
-          <input type="text" id="gClientIdInput" class="select" placeholder="xxxx.apps.googleusercontent.com" autocomplete="off" spellcheck="false">
-          <p class="muted small" data-i18n="googleClientIdHelp">أنشئ OAuth Client ID مجانيًا (نوع Web) وأضف نطاق موقعك إلى Authorized origins.</p>
-        </div>
+        <div class="field" hidden><input type="text" id="gClientIdInput"></div>
       </section>
 
       <section class="tab-pane" data-pane="storage">
-        <div class="callout" data-i18n="storageCallout">محادثاتك محفوظة في قاعدة معزولة لكل حساب داخل متصفحك وتبقى بعد الإغلاق.</div>
-        <div class="stat-row"><span data-i18n="dbName">قاعدة البيانات</span><b id="statDb">—</b></div>
-        <div class="stat-row"><span data-i18n="conversations">المحادثات</span><b id="statChats">0</b></div>
-        <div class="stat-row"><span data-i18n="messages">الرسائل</span><b id="statMsgs">0</b></div>
-        <div class="stat-row"><span data-i18n="storageUsed">المساحة المستخدمة</span><b id="statSize">—</b></div>
-        <div class="btn-row">
-          <button class="btn" id="exportBtn2"><span data-icon="download"></span><span data-i18n="exportData">تصدير</span></button>
-          <button class="btn" id="importBtn2"><span data-icon="upload"></span><span data-i18n="importData">استيراد</span></button>
-          <button class="btn btn-danger" id="clearBtn"><span data-icon="trash"></span><span data-i18n="clearAll">حذف الكل</span></button>
+        <div class="stat-row"><span>قاعدة البيانات</span><b id="statDb">—</b></div>
+        <div class="stat-row"><span>المحادثات</span><b id="statChats">0</b></div>
+        <div class="stat-row"><span>الرسائل</span><b id="statMsgs">0</b></div>
+        <div class="stat-row"><span>المساحة المستخدمة</span><b id="statSize">—</b></div>
+        <div class="split-action-box">
+          <button class="btn" id="exportBtn2"><span data-icon="download"></span><span>تصدير</span></button>
+          <button class="btn" id="importBtn2"><span data-icon="upload"></span><span>استيراد</span></button>
         </div>
+        <button class="btn btn-danger grow" id="clearBtn">حذف الكل</button>
       </section>
 
       <section class="tab-pane" data-pane="appearance">
+        <div class="field"><label>اللغة</label><div class="lang-grid" id="langGrid"></div></div>
         <div class="field">
-          <label data-i18n="language">اللغة</label>
-          <div class="lang-grid" id="langGrid"></div>
-        </div>
-        <div class="field">
-          <label data-i18n="appearance">المظهر</label>
+          <label>المظهر</label>
           <div class="seg" id="themeSeg">
-            <button data-theme="dark" class="active"><span data-icon="moon"></span><span data-i18n="dark">داكن</span></button>
-            <button data-theme="light"><span data-icon="sun"></span><span data-i18n="light">فاتح</span></button>
+            <button data-theme="dark" class="active">داكن</button>
+            <button data-theme="light">فاتح</button>
           </div>
         </div>
-        <div class="field">
-          <label data-i18n="accentColor">لون التمييز (20 لونًا)</label>
-          <div class="swatches grid20" id="accentSwatches"></div>
-        </div>
-        <div class="field">
-          <label><span data-i18n="cornerRadius">استدارة الحواف</span> <output id="radiusOut">18px</output></label>
-          <input type="range" id="radiusRange" min="0" max="24" step="1" value="18">
-          <div class="range-ends"><span data-i18n="sharp">حادّة</span><span data-i18n="rounded">دائرية</span></div>
-        </div>
-        <div class="field">
-          <label data-i18n="font">الخط</label>
-          <select id="fontSelect" class="select"></select>
-        </div>
-        <div class="field">
-          <label><span data-i18n="fontSize">حجم الخط</span> <output id="fsOut">16px</output></label>
-          <input type="range" id="fsRange" min="13" max="20" step="1" value="16">
-        </div>
+        <div class="field"><label>لون التمييز</label><div class="swatches grid20" id="accentSwatches"></div></div>
+        <div class="field"><label>استدارة الحواف <output id="radiusOut">18px</output></label><input type="range" id="radiusRange" min="0" max="24" value="18"></div>
+        <div class="field"><label>الخط</label><select id="fontSelect" class="select"></select></div>
+        <div class="field"><label>حجم الخط <output id="fsOut">16px</output></label><input type="range" id="fsRange" min="13" max="20" value="16"></div>
       </section>
 
       <section class="tab-pane" data-pane="about">
         <div class="about-hero">
           <img src="assets/logo.png" class="logo logo-lg" alt="">
-          <div>
-            <h3>A3.6Pro</h3>
-            <p class="muted" data-i18n="aboutText">منصة ذكاء اصطناعي فاخرة: محادثة متدفقة، رؤية، توليد صور بعلامة مائية، بحث مُؤسَّس، رياضيات ومخططات واستوديو وسائط تفاعلي.</p>
-          </div>
+          <div><h3>A3.6Pro</h3><p class="muted">Developed by Anes Zedira — أنس زديرة</p></div>
         </div>
-        <div class="stat-row"><span data-i18n="version">الإصدار</span><b>A3.6Pro · 2026.12</b></div>
-        <div class="stat-row"><span data-i18n="developer">المطوّر والمعماري</span><b>Anes Zedira — أنس زديرة</b></div>
-        <div class="stat-row"><span data-i18n="engine">المحرك</span><b id="aboutModel">A3.6Pro neural stack</b></div>
-        <div class="credit-footer center" data-i18n="credit">Developed by Anes Zedira</div>
+        <button class="btn btn-accent grow" id="installBtn2"><span data-icon="download"></span><span>تثبيت التطبيق</span></button>
+        <div class="stat-row"><span>المحرك</span><b id="aboutModel">A3.6Pro</b></div>
       </section>
     </div>
   </div>
 </div>
 
-<!-- ===== Login (Google / guest) ===== -->
 <div class="overlay" id="loginOverlay" hidden>
-  <div class="modal" role="dialog" aria-modal="true">
-    <div class="modal-head">
-      <h2 data-i18n="signIn">تسجيل الدخول</h2>
-      <button class="icon-btn" data-close="loginOverlay" data-icon="x" aria-label="Close"></button>
-    </div>
+  <div class="modal">
+    <div class="modal-head"><h2>تسجيل الدخول</h2><button class="icon-btn" data-close="loginOverlay" data-icon="x"></button></div>
     <div class="modal-body">
-      <div class="login-hero">
-        <img src="assets/logo.png" class="logo logo-md" alt="">
-        <p class="muted" data-i18n="loginIntro">سجّل عبر Google لعزل محادثاتك وإعداداتك باسمك وصورتك، أو تابع كزائر.</p>
-      </div>
+      <button class="btn btn-private grow" id="guestBtn">خاص (Private)</button>
+      <div class="divider"><span>أو</span></div>
       <div id="googleBtnWrap" class="google-wrap"></div>
-      <button class="btn btn-google" id="googleSignInBtn"><span data-icon="google"></span><span data-i18n="continueGoogle">المتابعة عبر Google</span></button>
-      <div class="divider"><span data-i18n="or">أو</span></div>
-      <button class="btn grow" id="guestBtn" data-i18n="guestContinue">المتابعة كزائر</button>
-      <p class="muted small" data-i18n="loginNote">الهوية تُحفظ على جهازك فقط وتُستخدم لعزل التخزين وتخصيص الواجهة.</p>
+      <button class="btn btn-google grow" id="googleSignInBtn"><span data-icon="google"></span><span>المتابعة عبر Google</span></button>
     </div>
   </div>
 </div>
 
-<!-- ===== Image search ===== -->
-<div class="overlay" id="imgSearchOverlay" hidden>
-  <div class="modal modal-lg" role="dialog" aria-modal="true">
-    <div class="modal-head">
-      <h2 data-i18n="imageSearch">بحث الصور</h2>
-      <button class="icon-btn" data-close="imgSearchOverlay" data-icon="x" aria-label="Close"></button>
-    </div>
-    <div class="modal-body">
-      <div class="img-search-bar">
-        <span data-icon="search"></span>
-        <input id="imgQuery" type="text" data-i18n-ph="imgSearchPh" placeholder="ابحث عن صور… مثال: white rose">
-        <select id="imgSource" class="select slim">
-          <option value="both">Commons + Openverse</option>
-          <option value="commons">Wikimedia Commons</option>
-          <option value="openverse">Openverse</option>
-        </select>
-        <button class="btn btn-accent" id="imgGoBtn" data-i18n="search">بحث</button>
-      </div>
-      <div id="imgResults" class="img-grid"></div>
-      <p class="muted small" data-i18n="imgCredit">صور مفتوحة الترخيص. اضغط الصورة لفتحها في استوديو الوسائط، أو «استخدام» لإرفاقها.</p>
-    </div>
-  </div>
-</div>
+<div class="overlay" id="imgSearchOverlay" hidden><div class="modal"><input id="imgQuery"><select id="imgSource"></select><button id="imgGoBtn"></button><div id="imgResults"></div></div></div>
 
-<!-- ===== Media Studio ===== -->
 <div class="overlay studio" id="studioOverlay" hidden>
   <div class="studio-shell">
     <div class="studio-bar">
-      <span class="studio-title">A3.6Pro · Media Studio</span>
+      <span class="studio-title">A3.6Pro Studio</span>
       <div class="studio-tools">
-        <button class="btn tiny" id="studioBrushBtn"><span data-icon="edit"></span><span data-i18n="brush">فرشاة</span></button>
-        <button class="btn tiny" id="studioUndo" hidden><span data-icon="refresh"></span><span data-i18n="undo">تراجع</span></button>
+        <button class="btn tiny" id="studioBrushBtn">فرشاة</button>
+        <button class="btn tiny" id="studioUndo" hidden>تراجع</button>
         <div class="brush-bar" id="studioBrushBar" hidden>
           <span class="brush-dot active" data-color="#3b82f6" style="--bc:#3b82f6"></span>
           <span class="brush-dot" data-color="#ef4444" style="--bc:#ef4444"></span>
           <span class="brush-dot" data-color="#22c55e" style="--bc:#22c55e"></span>
-          <span class="brush-dot" data-color="#f59e0b" style="--bc:#f59e0b"></span>
           <span class="brush-dot" data-color="#ffffff" style="--bc:#ffffff"></span>
-          <span class="brush-dot" data-color="#000000" style="--bc:#000000"></span>
-          <input type="range" id="studioSize" min="2" max="40" value="8" aria-label="Brush size">
+          <input type="range" id="studioSize" min="2" max="40" value="8">
         </div>
-        <button class="btn tiny btn-accent" id="studioDownload"><span data-icon="download"></span><span data-i18n="download">تنزيل</span></button>
-        <button class="icon-btn" id="studioClose" data-icon="x" aria-label="Close"></button>
+        <button class="btn tiny btn-accent" id="studioDownload">تنزيل</button>
+        <button class="icon-btn" id="studioClose" data-icon="x"></button>
       </div>
     </div>
-    <div class="studio-stage">
-      <canvas id="studioCanvas"></canvas>
-      <video id="studioVideo" controls playsinline hidden></video>
-    </div>
+    <div class="studio-stage"><canvas id="studioCanvas"></canvas><video id="studioVideo" controls playsinline hidden></video></div>
   </div>
 </div>
 
-<!-- ===== Confirm ===== -->
 <div class="overlay" id="confirmOverlay" hidden>
-  <div class="modal modal-sm" role="alertdialog" aria-modal="true">
-    <div class="modal-body">
-      <p id="confirmMsg"></p>
-      <div class="btn-row end">
-        <button class="btn" id="confirmNo" data-i18n="cancel">إلغاء</button>
-        <button class="btn btn-danger" id="confirmYes" data-i18n="confirm">تأكيد</button>
-      </div>
-    </div>
-  </div>
+  <div class="modal modal-sm"><div class="modal-body"><p id="confirmMsg"></p><div class="btn-row end"><button class="btn" id="confirmNo">إلغاء</button><button class="btn btn-danger" id="confirmYes">تأكيد</button></div></div></div>
 </div>
 
-<div id="dropOverlay" hidden><div class="drop-inner"><span data-icon="upload"></span><span data-i18n="dropFiles">أفلت الملفات للإرفاق</span></div></div>
-<div id="toasts" aria-live="assertive"></div>
+<div id="dropOverlay" hidden><div class="drop-inner"><span>أفلت الملفات للإرفاق</span></div></div>
+<div id="toasts"></div>
 <input type="file" id="fileInput" multiple hidden>
 <input type="file" id="importInput" accept="application/json,.json" hidden>
 
@@ -338,32 +269,5 @@
 <script src="js/media.js"></script>
 <script src="js/render.js"></script>
 <script src="js/app.js"></script>
-<script>
-/* Maximise the tab favicon: crop transparent padding, scale to fill 64x64. */
-(function maximizeTabFavicon() {
-  const img = new Image();
-  img.onload = () => {
-    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
-    const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0);
-    const data = ctx.getImageData(0, 0, c.width, c.height).data;
-    let minX = c.width, minY = c.height, maxX = 0, maxY = 0;
-    for (let y = 0; y < c.height; y++) {
-      for (let x = 0; x < c.width; x++) {
-        if (data[(y * c.width + x) * 4 + 3] > 10) { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
-      }
-    }
-    if (maxX > minX && maxY > minY) {
-      const w = maxX - minX + 1, h = maxY - minY + 1, size = Math.max(w, h);
-      const out = document.createElement('canvas'); out.width = 64; out.height = 64;
-      const octx = out.getContext('2d'); const scale = 64 / size;
-      octx.drawImage(c, minX, minY, w, h, (64 - w * scale) / 2, (64 - h * scale) / 2, w * scale, h * scale);
-      let link = document.querySelector("link[rel*='icon']");
-      if (!link) { link = document.createElement('link'); link.rel = 'icon'; document.head.appendChild(link); }
-      link.href = out.toDataURL('image/png');
-    }
-  };
-  img.src = 'assets/logo.png?v=36';
-})();
-</script>
 </body>
 </html>
