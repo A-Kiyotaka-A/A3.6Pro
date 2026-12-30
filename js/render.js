@@ -40,7 +40,7 @@ window.A36 = window.A36 || {};
     },
 
     escape(s) {
-      return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      return String(s == null ? '' : '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     },
 
     _charts: new Map(),
@@ -108,13 +108,11 @@ window.A36 = window.A36 || {};
         wrap.appendChild(head);
         wrap.appendChild(pre);
       }
-      // math
+      // math — only $ and $$ delimiters to protect Arabic text from KaTeX fragmentation
       try {
         renderMathInElement(container, {
           delimiters: [
             { left: '$$', right: '$$', display: true },
-            { left: '\\[', right: '\\]', display: true },
-            { left: '\\(', right: '\\)', display: false },
             { left: '$', right: '$', display: false }
           ],
           throwOnError: false,
